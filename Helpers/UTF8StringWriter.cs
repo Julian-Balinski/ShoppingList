@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace ShoppingList.Models
+namespace ShoppingList.Helpers
 {
     public class UTF8StringWriter : StringWriter
     {

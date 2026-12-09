@@ -1,4 +1,11 @@
 ﻿using ShoppingList.Models;
+using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Xml.Serialization;
+using System.Text;
+using CommunityToolkit.Maui.Storage;
+using ShoppingList.Helpers;
 
 namespace ShoppingList.ViewModels
 {
@@ -6,26 +13,26 @@ namespace ShoppingList.ViewModels
     {
         public MainViewModel()
         {
-            CategoryList = new ObservableCollection<CategoryViewModel>([new("Fruits"), new("Vegtables"), new("Dairy"), new("Meats"), new("Baked Goods"), new("Drinks"), new("Misc.")]);
+            CategoryList = new ObservableCollection<CategoryModel>([new("Fruits"), new("Vegtables"), new("Dairy"), new("Meats"), new("Baked Goods"), new("Drinks"), new("Misc.")]);
+            foreach (var category in CategoryList)
+                CatergoryNames.Add(category.Name);
         }
 
+        public string[] MeasureTypes => ["Liters", "Kilograms", "Pieces"];
         [ObservableProperty]
-        ObservableCollection<CategoryViewModel> categoryList;
+        ObservableCollection<string> catergoryNames = new();
 
         [ObservableProperty]
-        string entryItemName;
+        ObservableCollection<CategoryModel> categoryList;
+
+        [ObservableProperty]
+        string selectedCategory;
 
         [ObservableProperty]
         string entryCategoryName;
 
         [ObservableProperty]
-        int entryMeasureType;
-
-        [ObservableProperty]
-        CategoryViewModel entryCategory;
-
-        [ObservableProperty]
-        bool entryOptional = false;
+        ListItemModel entryItem = new();
 
         [ObservableProperty]
         bool tabVisibilityStatus = false;
@@ -33,34 +40,87 @@ namespace ShoppingList.ViewModels
         [RelayCommand]
         void AddItem()
         {
-            if (string.IsNullOrWhiteSpace(EntryItemName))
+            if (string.IsNullOrWhiteSpace(EntryItem.ItemName))
                 return;
-            CategoryViewModel tempCategory = CategoryList.Where(category => category.CategoryName == EntryCategory.CategoryName).ElementAt(0);
-            tempCategory.CategoryItems.Add(new ListItemViewModel(EntryItemName, (ListItemModel.MeasureTypeEnum)EntryMeasureType, EntryOptional));
-            tempCategory.SortItems();
-            EntryItemName = string.Empty;
-            EntryMeasureType = 0;
-            EntryCategory = CategoryList[0];
-            EntryOptional = false;
+            CategoryModel tempCategory = CategoryList.FirstOrDefault(category => category.Name == SelectedCategory);
+            if (tempCategory != null)
+            {
+                tempCategory.Items.Add(new ListItemModel(EntryItem.ItemName, SelectedCategory, EntryItem.MeasureType, EntryItem.CrossOutStatus));
+                tempCategory.SortItems();
+                EntryItem = new();
+            }
+            else
+            {
+                Shell.Current.DisplayAlert("No Category","You have no item categories.\nAdd a category to be able to add items to the shopping list.","OK");
+            }
         }
 
+        [RelayCommand]
+        void ToggleCategoryVisibility(CategoryModel category)
+        {
+            category.VisibilityStatus = !category.VisibilityStatus;
+        }
+
+        [RelayCommand]
+        void IncCount(ListItemModel item)
+        {
+            item.Count += 1;
+        }
+
+        [RelayCommand]
+        void DecCount(ListItemModel item)
+        {
+            if (item.Count < 1)
+                item.Count = 0;
+            else
+                item.Count -= 1;
+        }
+
+        [RelayCommand]
+        void ToggleCrossOutItem(ListItemModel item)
+        {
+            item.CrossOutStatus = !item.CrossOutStatus;
+        }
 
         [RelayCommand]
         void AddCategory()
         {
             if (string.IsNullOrWhiteSpace(EntryCategoryName))
                 return;
-            CategoryList.Add(new CategoryViewModel(EntryCategoryName));
+            CategoryList.Add(new CategoryModel(EntryCategoryName));
+            CatergoryNames.Add(EntryCategoryName);
+            SelectedCategory = EntryCategoryName;
             EntryCategoryName = string.Empty;
         }
 
         [RelayCommand]
-        void DeleteCategory(CategoryViewModel category)
+        void DeleteCategory(CategoryModel category)
         {
+            if (CatergoryNames.Contains(category.Name))
+            {
+                CatergoryNames.Remove(category.Name);
+            }
             if (CategoryList.Contains(category))
             {
                 CategoryList.Remove(category);
             }
+        }
+
+        [RelayCommand]
+        void DeleteItem(ListItemModel item)
+        {
+            var temp = CategoryList.FirstOrDefault(category => category.Name == item.CategoryName);
+            if (temp.Items.Contains(item))
+            {
+                temp.Items.Remove(item);
+                temp.SortItems();
+            }
+        }
+
+        [RelayCommand]
+        public void SortItems(ListItemModel item)
+        {
+            CategoryList.FirstOrDefault(category => category.Name == item.CategoryName).SortItems();
         }
 
         [RelayCommand]
@@ -90,9 +150,11 @@ namespace ShoppingList.ViewModels
             using (FileStream fs = new FileStream(fileResult.FullPath, FileMode.OpenOrCreate))
             {
                 XmlSerializer serializer = new XmlSerializer(CategoryList.GetType());
-                CategoryList = serializer.Deserialize(fs) as ObservableCollection<CategoryViewModel>;
+                CategoryList = serializer.Deserialize(fs) as ObservableCollection<CategoryModel>;
             }
-            EntryCategory = CategoryList[0];
+            foreach (var category in CategoryList)
+                CatergoryNames.Add(category.Name);
+            SelectedCategory = CatergoryNames[0];
         }
 
         [RelayCommand]

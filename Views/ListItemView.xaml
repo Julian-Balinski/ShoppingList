@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShoppingList.Views.ListItemView"
              xmlns:viewmodels="clr-namespace:ShoppingList.ViewModels"
-             x:DataType="viewmodels:ListItemViewModel">
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             x:DataType="models:ListItemModel">
     <Border Padding="5">
         <Border.StrokeShape>
             <RoundRectangle CornerRadius="15,15,15,15" />
@@ -69,26 +70,30 @@
                             </DataTrigger>
                         </Label.Triggers>
                         <Label.GestureRecognizers>
-                            <PointerGestureRecognizer PointerPressedCommand="{Binding ToggleCrossOutItemCommand}"/>
-                            <PointerGestureRecognizer PointerPressedCommand="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CategoryViewModel}},Path=SortItemsCommand}"/>
+                            <PointerGestureRecognizer PointerPressedCommand="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},Path=ToggleCrossOutItemCommand}"
+                                                      PointerPressedCommandParameter="{Binding .}"/>
+                            <PointerGestureRecognizer PointerPressedCommand="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},Path=SortItemsCommand}"
+                                                      PointerPressedCommandParameter="{Binding .}"/>
                         </Label.GestureRecognizers>
                     </Label>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Spacing="15">
                     <Button Text="-"
-                            Command="{Binding DecCountCommand}"/>
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},Path=DecCountCommand}"
+                            CommandParameter="{Binding .}"/>
                     <Entry Text="{Binding Count}"
                            MinimumWidthRequest="65"
                            HorizontalTextAlignment="Center"/>
                     <Button Text="+"
-                            Command="{Binding IncCountCommand}"/>
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},Path=IncCountCommand}"
+                            CommandParameter="{Binding .}"/>
                 </HorizontalStackLayout>
             </VerticalStackLayout>
             <ImageButton Source="trashcan_closed.png"
                          Aspect="AspectFit"
                          MaximumHeightRequest="45"
                          Background="Transparent"
-                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CategoryViewModel}},Path=DeleteItemCommand}"
+                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},Path=DeleteItemCommand}"
                          CommandParameter="{Binding .}"
                          Grid.Column="2">
             </ImageButton>

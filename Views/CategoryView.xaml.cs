@@ -8,10 +8,4 @@ public partial class CategoryView : ContentView
 	{
 		InitializeComponent();
 	}
-
-	public CategoryView(CategoryViewModel vm)
-	{
-        InitializeComponent();
-		BindingContext = vm;
-    }
 }

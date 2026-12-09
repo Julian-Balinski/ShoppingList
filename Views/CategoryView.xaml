@@ -4,7 +4,8 @@
              x:Class="ShoppingList.Views.CategoryView"
              xmlns:views="clr-namespace:ShoppingList.Views"
              xmlns:viewmodels="clr-namespace:ShoppingList.ViewModels"
-             x:DataType="viewmodels:CategoryViewModel">
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             x:DataType="models:CategoryModel">
     <VerticalStackLayout>
         <Grid>
             <Grid.ColumnDefinitions>
@@ -12,7 +13,7 @@
                 <ColumnDefinition Width="50"/>
             </Grid.ColumnDefinitions>
             <HorizontalStackLayout>
-            <Label Text="{Binding CategoryName}"
+            <Label Text="{Binding Name}"
                    FontSize="22"/>
             <Label Text=">"
                    FontSize="25"
@@ -20,13 +21,14 @@
                    VerticalTextAlignment="Center">
                     <Label.Triggers>
                         <DataTrigger TargetType="Label"
-                                     Binding="{Binding CategoryVisibilityStatus}"
+                                     Binding="{Binding VisibilityStatus}"
                                      Value="True">
                             <Setter Property="Rotation" Value="90"/>
                         </DataTrigger>
                     </Label.Triggers>
                 <Label.GestureRecognizers>
-                    <PointerGestureRecognizer PointerPressedCommand="{Binding ToggleCategoryVisibilityCommand}"/>
+                    <PointerGestureRecognizer PointerPressedCommand="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},Path=ToggleCategoryVisibilityCommand}"
+                                              PointerPressedCommandParameter="{Binding .}"/>
                 </Label.GestureRecognizers>
             </Label>
             </HorizontalStackLayout>
@@ -42,7 +44,7 @@
         <Border Padding="5">
             <Border.Triggers>
                 <DataTrigger TargetType="Border"
-                                     Binding="{Binding CategoryVisibilityStatus}"
+                                     Binding="{Binding VisibilityStatus}"
                                      Value="False">
                     <Setter Property="MaximumHeightRequest" Value="0"/>
                 </DataTrigger>
@@ -50,7 +52,7 @@
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="15,15,15,15" />
             </Border.StrokeShape>
-            <CollectionView ItemsSource="{Binding CategoryItems}">
+            <CollectionView ItemsSource="{Binding Items}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <views:ListItemView/>

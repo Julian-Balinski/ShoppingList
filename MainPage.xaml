@@ -47,28 +47,23 @@
                                  Spacing="5">
                 <HorizontalStackLayout Spacing="15">
                     <Entry Placeholder="Item Name"
-                           Text="{Binding EntryItemName}"
+                           Text="{Binding EntryItem.ItemName}"
                            WidthRequest="100"/>
                     <Picker x:Name="MeasureTypePicker"
-                            SelectedIndex="{Binding EntryMeasureType}"
+                            SelectedIndex="{Binding EntryItem.MeasureType}"
+                            ItemsSource="{Binding MeasureTypes}"
                             Grid.Column="1">
-                        <Picker.Items>
-                            <x:String>Liters</x:String>
-                            <x:String>Kilograms</x:String>
-                            <x:String>Pieces</x:String>
-                        </Picker.Items>
                     </Picker>
                     <Picker x:Name="CategoryPicker"
-                            ItemsSource="{Binding CategoryList}"
-                            ItemDisplayBinding="{Binding CategoryName}"
-                            SelectedItem="{Binding EntryCategory}"
+                            ItemsSource="{Binding CatergoryNames}"
+                            SelectedItem="{Binding SelectedCategory}"
                             Grid.Column="2">
                     </Picker>
                     <HorizontalStackLayout>
                         <Label Text="Optional"
                                VerticalTextAlignment="Center"
                                FontSize="18"/>
-                        <CheckBox IsChecked="{Binding EntryOptional}"/>
+                        <CheckBox IsChecked="{Binding EntryItem.Optional}"/>
                     </HorizontalStackLayout>
                     <Button Text="Add Item"
                             Command="{Binding AddItemCommand}"
