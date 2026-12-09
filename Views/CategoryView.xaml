@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.CategoryView"
+             xmlns:views="clr-namespace:ShoppingList.Views"
+             xmlns:viewmodels="clr-namespace:ShoppingList.ViewModels"
+             x:DataType="viewmodels:CategoryViewModel">
+    <VerticalStackLayout>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+            <HorizontalStackLayout>
+            <Label Text="{Binding CategoryName}"
+                   FontSize="22"/>
+            <Label Text=">"
+                   FontSize="25"
+                   Margin="10,0,0,0"
+                   VerticalTextAlignment="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding CategoryVisibilityStatus}"
+                                     Value="True">
+                            <Setter Property="Rotation" Value="90"/>
+                        </DataTrigger>
+                    </Label.Triggers>
+                <Label.GestureRecognizers>
+                    <PointerGestureRecognizer PointerPressedCommand="{Binding ToggleCategoryVisibilityCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+            </HorizontalStackLayout>
+            <Image Source="trashcan_closed.png"
+                   MaximumWidthRequest="30"
+                   Grid.Column="1">
+                <Image.GestureRecognizers>
+                    <PointerGestureRecognizer PointerPressedCommand="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},Path=DeleteCategoryCommand}"
+                                              PointerPressedCommandParameter="{Binding .}"/>
+                </Image.GestureRecognizers>
+            </Image>
+        </Grid>
+        <Border Padding="5">
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                                     Binding="{Binding CategoryVisibilityStatus}"
+                                     Value="False">
+                    <Setter Property="MaximumHeightRequest" Value="0"/>
+                </DataTrigger>
+            </Border.Triggers>
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,15,15" />
+            </Border.StrokeShape>
+            <CollectionView ItemsSource="{Binding CategoryItems}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <views:ListItemView/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </VerticalStackLayout>
+
+</ContentView>

@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.MainPage"
+             xmlns:views="clr-namespace:ShoppingList.Views"
+             xmlns:viewmodels="clr-namespace:ShoppingList.ViewModels"
+             x:DataType="viewmodels:MainViewModel"
+             Loaded="SelectDefaultValues">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Export Shopping List"
+                     Command="{Binding ExportShoppingListCommand}"/>
+        <ToolbarItem Text="Import Shopping List"
+                     Command="{Binding ImportShoppingListCommand}"/>
+    </ContentPage.ToolbarItems>
+    <VerticalStackLayout>
+        <HorizontalStackLayout>
+            <Label Text="Additions Tab"
+                   FontSize="30"/>
+            <Label Text=">"
+                   FontSize="32"
+                   Margin="10,0,0,0"
+                   VerticalTextAlignment="Center">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label"
+                                     Binding="{Binding TabVisibilityStatus}"
+                                     Value="True">
+                        <Setter Property="Rotation" Value="90"/>
+                    </DataTrigger>
+                </Label.Triggers>
+                <Label.GestureRecognizers>
+                    <PointerGestureRecognizer PointerPressedCommand="{Binding ToggleAdditionTabCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </HorizontalStackLayout>
+        <Border Padding="5">
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                                     Binding="{Binding TabVisibilityStatus}"
+                                     Value="False">
+                    <Setter Property="MaximumHeightRequest" Value="0"/>
+                </DataTrigger>
+            </Border.Triggers>
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,15,15" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Padding="5"
+                                 Spacing="5">
+                <HorizontalStackLayout Spacing="15">
+                    <Entry Placeholder="Item Name"
+                           Text="{Binding EntryItemName}"
+                           WidthRequest="100"/>
+                    <Picker x:Name="MeasureTypePicker"
+                            SelectedIndex="{Binding EntryMeasureType}"
+                            Grid.Column="1">
+                        <Picker.Items>
+                            <x:String>Liters</x:String>
+                            <x:String>Kilograms</x:String>
+                            <x:String>Pieces</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Picker x:Name="CategoryPicker"
+                            ItemsSource="{Binding CategoryList}"
+                            ItemDisplayBinding="{Binding CategoryName}"
+                            SelectedItem="{Binding EntryCategory}"
+                            Grid.Column="2">
+                    </Picker>
+                    <HorizontalStackLayout>
+                        <Label Text="Optional"
+                               VerticalTextAlignment="Center"
+                               FontSize="18"/>
+                        <CheckBox IsChecked="{Binding EntryOptional}"/>
+                    </HorizontalStackLayout>
+                    <Button Text="Add Item"
+                            Command="{Binding AddItemCommand}"
+                            Grid.Column="3"
+                            WidthRequest="100"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="15">
+                    <Entry Placeholder="Category Name"
+                           Text="{Binding EntryCategoryName}"
+                           WidthRequest="125"/>
+                    <Button Text="Add Category"
+                            Command="{Binding AddCategoryCommand}"
+                            Grid.Column="3"
+                            WidthRequest="125"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+        <BoxView HeightRequest="2"
+                 Color="LightGray"
+                 HorizontalOptions="Fill"
+                 Margin="0,5,0,5"/>
+        <CollectionView ItemsSource="{Binding CategoryList}"
+                        Grid.ColumnSpan="4"
+                        Grid.Row="3"
+                        Grid.RowSpan="3">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <views:CategoryView/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+
+</ContentPage>

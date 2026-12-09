@@ -1,0 +1,20 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+    width="177.39458" height="183.68379" viewBox="0,0,177.39458,183.68379">
+    <g transform="translate(-151.30271,-88.15812)">
+        <g data-paper-data="{&quot;isPaintingLayer&quot;:true}" fill="none" fill-rule="nonzero"
+            stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="miter"
+            stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
+            style="mix-blend-mode: normal">
+            <path d="M314.12791,114.10495l-29.97523,154.73695h-88.30537l-29.97522,-155.54709" />
+            <path d="M188.4986,124.2133l21.04223,130.44343" />
+            <path d="M240,123.42773v130.57974" />
+            <path d="M293.31157,123.55019l-22.52621,130.44343" />
+            <path d="M209.35094,123.8871l15.25638,130.75892" />
+            <path d="M267.71326,123.40315l-11.51043,131.24286" />
+            <g>
+                <path d="M154.30271,103.80664h171.39458" />
+                <path d="M218.93633,91.15812h42.12734" />
+            </g>
+        </g>
+    </g>
+</svg>
